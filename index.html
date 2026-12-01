@@ -1425,6 +1425,7 @@
 
           <!-- Main Poster Layout: Bold Graphic Typography (Open Graphic Canvas) -->
           <div id="hero-slide-body"
+            class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-opacity duration-300 ease-out py-4 sm:py-6">
             class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center transition-opacity duration-300 ease-out py-4 sm:py-6 lg:min-h-[520px]">
 
             <!-- Left: Bold Graphic Display & Handwritten Script Accent -->
@@ -1452,12 +1453,14 @@
               </div>
 
               <h1 id="hero-slide-title"
+                class="hero-poster-title text-[44px] sm:text-[58px] lg:text-[68px] xl:text-[76px] text-sage-deep mb-6 min-h-[160px] sm:min-h-[210px] lg:min-h-[250px] flex flex-col justify-end">
                 class="hero-poster-title text-[44px] sm:text-[58px] lg:text-[68px] xl:text-[76px] text-sage-deep mb-5 min-h-[205px] sm:min-h-[250px] lg:min-h-[300px] flex flex-col justify-end">
                 Alimentación respetuosa <span class="hero-poster-script block text-coral mt-2 font-normal">en
                   neurodivergencia y TEA</span>
               </h1>
 
               <p id="hero-slide-desc"
+                class="font-sans text-base sm:text-[17px] text-sage-deep/80 max-w-lg mb-7 leading-[1.68] font-medium min-h-[58px] sm:min-h-[60px]">
                 class="font-sans text-base sm:text-[17px] text-sage-deep/80 max-w-lg mb-7 leading-[1.68] font-medium min-h-[145px] sm:min-h-[120px]">
                 Acompañamiento clínico centrado en las preferencias sensoriales, texturas y bienestar digestivo de cada
                 niño y familia.
@@ -1619,19 +1622,19 @@
             </div>
             <div class="space-y-4 font-body-lg text-base sm:text-lg text-on-surface-variant leading-relaxed text-left sm:text-center">
               <p>
-                Realizo una atención nutricional integral, con enfoque en nutrición funcional y biorreguladora. Mi
-                abordaje considera la interacción entre la alimentación, el metabolismo, el estilo de vida y los
-                distintos sistemas del organismo.
+                Realizo una atención nutricional integral, con enfoque en nutrición funcional y biorreguladora,
+                considerando la interacción entre la alimentación, el metabolismo, el estilo de vida y los distintos
+                sistemas del organismo.
               </p>
               <p>
-                Cada persona tiene una historia y necesidades particulares. Por eso, en cada consulta realizo una
-                evaluación personalizada de sus antecedentes, hábitos, síntomas y estado nutricional, buscando
-                comprender los factores que pueden estar influyendo en su salud.
+                Cada persona tiene una historia, características y necesidades particulares. Por eso, en cada consulta
+                realizo una evaluación individualizada de sus antecedentes, hábitos, síntomas y estado nutricional,
+                buscando comprender los factores que pueden estar influyendo en su bienestar.
               </p>
               <p>
-                A partir de esta evaluación, desarrollo estrategias nutricionales individualizadas, orientadas a
-                favorecer el equilibrio y la regulación de los procesos fisiológicos, promover la salud intestinal,
-                metabólica e inmunológica y mejorar el bienestar integral.
+                A partir de esta evaluación, diseño estrategias nutricionales personalizadas, orientadas a favorecer la
+                regulación de los procesos fisiológicos, apoyar la salud intestinal, metabólica e inmunológica y promover
+                un bienestar integral, respetando las necesidades y objetivos de cada persona.
               </p>
             </div>
           </div>
@@ -6849,6 +6852,7 @@
         if (counter) counter.textContent = slide.num;
         if (badge) badge.textContent = slide.badge;
         if (title) {
+          title.className = 'hero-poster-title text-[44px] sm:text-[58px] lg:text-[68px] xl:text-[76px] text-sage-deep mb-6 min-h-[160px] sm:min-h-[210px] lg:min-h-[250px] flex flex-col justify-end';
           title.className = 'hero-poster-title text-[44px] sm:text-[58px] lg:text-[68px] xl:text-[76px] text-sage-deep mb-5 min-h-[205px] sm:min-h-[250px] lg:min-h-[300px] flex flex-col justify-end';
           title.innerHTML = slide.titleHtml;
         }
