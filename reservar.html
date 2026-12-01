@@ -105,7 +105,7 @@
                 <h2 class="text-sm sm:text-base font-semibold text-sage-deep">Consulta Nutricional Inicial</h2>
                 <p class="text-xs text-charcoal-muted mt-0.5">Evaluación clínica integral · 60 min</p>
               </div>
-              <span class="text-xs font-bold text-coral shrink-0">$40.000 – $45.000</span>
+              <span class="text-xs font-bold text-coral shrink-0">$40.000</span>
             </div>
             <p class="text-[11px] text-sage-deep/80 mt-2">Abono de reserva: <strong>$10.000</strong></p>
           </button>
@@ -658,7 +658,7 @@
     }
 
     function computeAmounts() {
-      let total = state.chosenModality === 'online' ? 40000 : 45000;
+      let total = 40000;
       const abono = 10000;
       const credit = state.verifiedCredit || 0;
 

@@ -459,7 +459,7 @@
               </div>
             </div>
             <p class="text-xs text-sage-deep/75 pt-1">
-              Abono estándar: <strong>$10.000 CLP</strong> · Consulta Inicial ($40.000–$45.000) · Epixlife ($120.000) · Programa 90 Días ($240.000).
+              Abono estándar: <strong>$10.000 CLP</strong> · Consulta Inicial ($40.000) · Epixlife ($120.000) · Programa 90 Días ($240.000).
             </p>
           </div>
         </div>
@@ -3742,7 +3742,7 @@
         if (!pacienteId) throw new Error('No se pudo registrar el paciente');
 
         const srvRows = await sbFetch(`/rest/v1/servicios?slug=eq.${encodeURIComponent(slug)}&limit=1`);
-        const srv = srvRows?.[0] || { precio_clp: 45000, duracion_min: 60 };
+        const srv = srvRows?.[0] || { precio_clp: 40000, duracion_min: 60 };
         const offset = getSantiagoOffsetForDate(date);
         const fechaHora = `${date}T${time}:00${offset}`;
 
@@ -3757,7 +3757,7 @@
             fecha_hora: fechaHora,
             fecha_inicio: fechaHora,
             duracion_min: srv.duracion_min || 60,
-            precio_total_clp: srv.precio_clp || 45000,
+            precio_total_clp: srv.precio_clp || 40000,
             credito_previo_clp: 0,
             monto_abonado_clp: 0,
             estado: 'abonada'
