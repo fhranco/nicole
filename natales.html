@@ -80,6 +80,7 @@
 
         <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-sage-deep leading-[1.12]">
           Consulta Nutricional Integrativa en Puerto Natales
+          <span class="block text-coral mt-1.5 text-2xl sm:text-4xl">14 y 15 de Diciembre</span>
         </h1>
 
         <p class="text-sm sm:text-base text-charcoal-muted leading-relaxed">
@@ -87,9 +88,9 @@
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-          <div class="rounded-2xl bg-white border border-sage-deep/15 p-3.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-coral block">Próxima gira</span>
-            <strong id="hero-date-label" class="text-sm sm:text-base text-sage-deep">Lun 14 de Diciembre</strong>
+          <div class="rounded-2xl bg-white border border-coral/35 p-3.5 shadow-2xs">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-coral block">Fechas exclusivas</span>
+            <strong id="hero-date-label" class="text-base sm:text-lg font-bold text-sage-deep">14 y 15 de Diciembre</strong>
           </div>
           <div class="rounded-2xl bg-white border border-sage-deep/15 p-3.5">
             <span class="text-[11px] font-bold uppercase tracking-wider text-sage-deep/65 block">Modalidad</span>
@@ -373,19 +374,29 @@
       const humanDate = formatDateEs(dateIso);
       const shortDate = dateIso.split('-').reverse().join('/');
 
+      const dates = Object.keys(state.blocksByDate).sort();
       const heroLbl = document.getElementById('hero-date-label');
       const ctaLbl = document.getElementById('hero-cta-date-label');
       const secLbl = document.getElementById('section-date-label');
       const badgeLbl = document.getElementById('badge-date-label');
       const step2Lbl = document.getElementById('step2-date-label');
-      if (heroLbl && humanDate) heroLbl.textContent = humanDate;
-      if (ctaLbl && humanDate) ctaLbl.textContent = `Ver horarios del ${humanDate.toLowerCase()}`;
-      if (secLbl && humanDate) secLbl.innerHTML = `Esta página habilita únicamente las atenciones presenciales de <strong>${humanDate.toLowerCase()} de ${dateIso.slice(0, 4)}</strong> en Puerto Natales.`;
-      if (badgeLbl) badgeLbl.textContent = `📍 Sede: Puerto Natales · ${shortDate}`;
+      if (dates.length > 1) {
+        const allDays = dates.map((d) => Number(d.split('-')[2]));
+        const lastMonth = formatDateEs(dates[dates.length - 1]).split(' de ')[1] || 'diciembre';
+        const rangeTxt = `${allDays.slice(0, -1).join(', ')} y ${allDays[allDays.length - 1]} de ${lastMonth}`;
+        if (heroLbl) heroLbl.textContent = rangeTxt.replace(/de (\w)/, (_, c) => `de ${c.toUpperCase()}`);
+        if (ctaLbl) ctaLbl.textContent = `Ver horarios del ${rangeTxt}`;
+        if (secLbl) secLbl.innerHTML = `Esta página habilita únicamente las atenciones presenciales del <strong>${rangeTxt} de ${dateIso.slice(0, 4)}</strong> en Puerto Natales.`;
+        if (badgeLbl) badgeLbl.textContent = `📍 Puerto Natales · ${rangeTxt}`;
+      } else {
+        if (heroLbl && humanDate) heroLbl.textContent = humanDate;
+        if (ctaLbl && humanDate) ctaLbl.textContent = `Ver horarios del ${humanDate.toLowerCase()}`;
+        if (secLbl && humanDate) secLbl.innerHTML = `Esta página habilita únicamente las atenciones presenciales de <strong>${humanDate.toLowerCase()} de ${dateIso.slice(0, 4)}</strong> en Puerto Natales.`;
+        if (badgeLbl) badgeLbl.textContent = `📍 Sede: Puerto Natales · ${shortDate}`;
+      }
       if (step2Lbl && humanDate) step2Lbl.textContent = `2. Elige tu horario (${humanDate})`;
 
       const pillsEl = document.getElementById('natales-dates-pills');
-      const dates = Object.keys(state.blocksByDate).sort();
       if (pillsEl) {
         if (dates.length > 1) {
           pillsEl.classList.remove('hidden');
