@@ -1312,9 +1312,14 @@
             <p class="text-[11px] opacity-85">${escapeHtml(modText)}${!b.active ? ' (Pausado)' : ''}</p>
           </div>
           ${lockedBooking ? `
-            <button type="button" onclick="openPatientDrawer('${escapeHtml(lockedBooking.id)}')" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-coral/40 text-coral text-[11px] font-bold text-center">
-              Ver reserva (${escapeHtml(lockedBooking.hora)} hrs)
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openPatientDrawer('${escapeHtml(lockedBooking.id)}')" class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-coral/40 text-coral text-[11px] font-bold text-center">
+                Ver reserva (${escapeHtml(lockedBooking.hora)} hrs)
+              </button>
+              <button type="button" onclick="deleteBookingById('${escapeHtml(lockedBooking.id)}', '${escapeHtml(lockedBooking.paciente)}')" title="Eliminar reserva" class="w-8 h-7 rounded-lg bg-white border border-coral/40 text-coral hover:bg-coral hover:text-white inline-flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
           ` : `
             <div class="grid grid-cols-2 gap-1.5 pt-1">
               <button type="button" onclick="openAvailabilityWizard('${escapeHtml(b.id)}')" class="px-2 py-1 rounded-lg bg-white/90 border border-sage/20 text-[11px] font-semibold text-center">Editar</button>
@@ -1353,9 +1358,17 @@
             <div class="space-y-2.5">
               <h3 class="text-xs font-bold uppercase tracking-wider text-sage-deep/70">Citas reservadas</h3>
               ${dayBookings.length ? dayBookings.map((r) => `
-                <div class="p-3.5 rounded-2xl bg-coral-soft/60 border border-coral/25 text-xs">
-                  <p class="font-bold text-sage-deep">${escapeHtml(r.hora)} hrs · ${escapeHtml(r.paciente)}</p>
-                  <p class="text-sage-deep/80 mt-0.5">${escapeHtml(r.servicio)} · ${escapeHtml(SEDES[r.sede] || r.sede)}</p>
+                <div class="p-3.5 rounded-2xl bg-coral-soft/60 border border-coral/25 text-xs flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="font-bold text-sage-deep">${escapeHtml(r.hora)} hrs · ${escapeHtml(r.paciente)}</p>
+                    <p class="text-sage-deep/80 mt-0.5">${escapeHtml(r.servicio)} · ${escapeHtml(SEDES[r.sede] || r.sede)}</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openPatientDrawer('${escapeHtml(r.id)}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-sage/25 text-sage-deep text-[11px] font-semibold">Ver</button>
+                    <button type="button" onclick="deleteBookingById('${escapeHtml(r.id)}', '${escapeHtml(r.paciente)}')" title="Eliminar reserva" class="w-8 h-8 rounded-xl bg-white border border-coral/35 text-coral hover:bg-coral hover:text-white inline-flex items-center justify-center transition-colors">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
                 </div>
               `).join('') : '<p class="text-xs text-sage-deep/65">Sin citas reservadas este día.</p>'}
             </div>
@@ -1386,9 +1399,14 @@
               <div class="space-y-2">
                 ${dayBlocks.map((b) => renderBlockPill(b, dayBookings)).join('')}
                 ${dayBookings.map((r) => `
-                  <div class="p-2.5 rounded-xl bg-white border border-coral/35 text-[11px]">
-                    <p class="font-bold text-coral">${escapeHtml(r.hora)} · Reservado</p>
-                    <p class="text-sage-deep font-semibold truncate">${escapeHtml(r.paciente)}</p>
+                  <div class="p-2.5 rounded-xl bg-white border border-coral/35 text-[11px] flex items-center justify-between gap-2">
+                    <button type="button" onclick="openPatientDrawer('${escapeHtml(r.id)}')" class="text-left min-w-0 flex-1">
+                      <p class="font-bold text-coral">${escapeHtml(r.hora)} · Reservado</p>
+                      <p class="text-sage-deep font-semibold truncate">${escapeHtml(r.paciente)}</p>
+                    </button>
+                    <button type="button" onclick="deleteBookingById('${escapeHtml(r.id)}', '${escapeHtml(r.paciente)}')" title="Eliminar reserva" class="w-7 h-7 rounded-lg border border-coral/30 text-coral hover:bg-coral hover:text-white inline-flex items-center justify-center shrink-0 transition-colors">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
                   </div>
                 `).join('')}
               </div>
