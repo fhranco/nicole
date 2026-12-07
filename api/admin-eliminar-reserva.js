@@ -7,7 +7,7 @@ export default async function handler(req, res) {
   }
 
   const { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY } = process.env;
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !SUPABASE_SERVICE_ROLE_KEY) {
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     return res.status(500).json({ error: 'Faltan variables de Supabase en el servidor.' });
   }
 
@@ -21,7 +21,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'apikey': SUPABASE_ANON_KEY,
+        'apikey': SUPABASE_ANON_KEY || SUPABASE_SERVICE_ROLE_KEY,
         'Authorization': authHeader
       },
       body: '{}'
