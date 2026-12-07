@@ -126,9 +126,9 @@
               <p class="text-sm font-bold text-sage-deep">Nicole Borguenson Fraga</p>
               <p class="text-xs text-charcoal-muted">Nutricionista Clínica &amp; Integrativa</p>
             </div>
-            <span id="hero-slots-pill" class="px-3 py-1 rounded-full bg-[#EAF3EE] text-sage-deep text-xs font-bold">
+            <a href="#reservar-natales" id="hero-slots-pill" class="px-4 py-2.5 rounded-2xl bg-coral hover:bg-coral/90 text-white text-sm font-bold shadow-sm transition-all shrink-0 inline-flex items-center gap-1.5">
               Cargando cupos...
-            </span>
+            </a>
           </div>
         </div>
       </div>
@@ -411,6 +411,13 @@
         }
       }
 
+      state.freeSlots = await getFreeSlotsForDate(dateIso);
+      if (statusEl) statusEl.textContent = `${state.freeSlots.length} horario(s) disponible(s)`;
+      renderSlotsGrid();
+      updateSummary();
+    }
+
+    async function getFreeSlotsForDate(dateIso) {
       const blocks = state.blocksByDate[dateIso] || [];
       const slotSet = new Set();
       blocks.forEach((b) => {
@@ -434,12 +441,7 @@
           if (r.fecha_hora) taken.add(toSantiagoHHMM(r.fecha_hora));
         });
       }
-
-      state.freeSlots = Array.from(slotSet).sort().filter((t) => !taken.has(t));
-      if (statusEl) statusEl.textContent = `${state.freeSlots.length} horario(s) disponible(s)`;
-      if (heroPill) heroPill.textContent = `${state.freeSlots.length} cupos libres`;
-      renderSlotsGrid();
-      updateSummary();
+      return Array.from(slotSet).sort().filter((t) => !taken.has(t));
     }
 
     async function loadNatalesAvailability() {
@@ -472,6 +474,10 @@
           updateSummary();
           return;
         }
+
+        const allFreeLists = await Promise.all(dates.map((d) => getFreeSlotsForDate(d)));
+        const totalFree = allFreeLists.reduce((acc, list) => acc + list.length, 0);
+        if (heroPill) heroPill.textContent = `${totalFree} cupos libres totales`;
 
         const targetDate = (state.selectedDate && state.blocksByDate[state.selectedDate]) ? state.selectedDate : dates[0];
         await selectNatalesDate(targetDate);
